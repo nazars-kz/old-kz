@@ -139,3 +139,28 @@ const printbuyHand = localFont({
  * Inter as the fallback where it is missing (case-printbuy.css).
  */
 export const printbuyFontVariables = [printbuyInter.variable, printbuyHand.variable].join(' ');
+
+const editorialSerif = localFont({
+  src: [
+    { path: './fonts/nib-pro-300.woff2', weight: '300', style: 'normal' },
+    { path: './fonts/nib-pro-300-italic.woff2', weight: '300', style: 'italic' },
+  ],
+  variable: '--font-family-editorial-serif',
+  display: 'swap',
+  preload: false,
+  fallback: ['Georgia', 'serif'],
+});
+
+const editorialSans = localFont({
+  src: [{ path: './fonts/inter.woff2', weight: '100 900', style: 'normal' }],
+  variable: '--font-family-editorial-sans',
+  display: 'swap',
+  preload: false,
+  fallback: ['system-ui', 'sans-serif'],
+});
+
+/**
+ * Platform, industry and service pages (design/templates/*.html): Nib Pro (commercial; titles) and
+ * Inter (text). Without a Nib Pro web licence, point editorialSerif at a free serif (Newsreader).
+ */
+export const editorialFontVariables = [editorialSerif.variable, editorialSans.variable].join(' ');

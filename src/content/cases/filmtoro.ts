@@ -580,7 +580,7 @@ export const filmtoroCase = definePage({
         title: 'About the Filmtoro project',
         text: 'Filmtoro is a social media mobile app for movie and TV series fans: a place to discover films, find out where to watch them and talk about them with other movie lovers.\nK&Z Design designed the app from discovery to hand-off: competitor analysis, personas and user journeys, information architecture, wireframes, a visual style and design system, high fidelity screens, user testing and clickable prototypes. Users follow a personal feed, filter titles by streaming service, watch trailers as reels, publish posts, reviews, blog stories and top-10 lists, build their profile and compete in movie quizzes.',
         links: [
-          { label: 'Mobile app design services', href: '/services/mobile', external: false },
+          { label: 'Mobile app design services', href: '/platforms/mobile', external: false },
           { label: 'All case studies', href: '/cases', external: false },
         ],
       },

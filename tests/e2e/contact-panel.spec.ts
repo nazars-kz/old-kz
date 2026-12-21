@@ -153,7 +153,7 @@ test.describe('header menus', () => {
     await expect(trigger).toHaveAttribute('aria-expanded', 'true');
     const panel = page.locator('#mega-services');
     await expect(panel.getByRole('link')).toHaveText(['SaaS web apps', 'Mobile apps', 'Websites']);
-    await expect(panel.getByRole('link').first()).toHaveAttribute('href', '/services/saas');
+    await expect(panel.getByRole('link').first()).toHaveAttribute('href', '/platforms/saas');
     await page.keyboard.press('Escape');
     await expect(trigger).toHaveAttribute('aria-expanded', 'false');
     await trigger.click();
@@ -170,6 +170,7 @@ test.describe('header menus', () => {
       'Approach',
       'About us',
       'Reviews',
+      'Insights',
       'Contact us',
     ]);
     await expect(nav.getByRole('button', { name: 'Services' })).toBeVisible();

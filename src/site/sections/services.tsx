@@ -16,7 +16,7 @@ export async function Services({
   locale: string;
 }) {
   const [list, t, tServices] = await Promise.all([
-    getCollectionList('services', locale),
+    getCollectionList('platforms', locale),
     getTranslations('home'),
     getTranslations('services'),
   ]);

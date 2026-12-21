@@ -168,7 +168,7 @@ export const whenTheWaterRises: RichTextDoc = {
       type: 'card',
       attrs: {
         kind: 'service',
-        href: '/services/saas',
+        href: '/platforms/saas',
         title: 'SaaS web apps',
         mediaId: null,
         asset: 'menu-saas.webp',
@@ -178,7 +178,7 @@ export const whenTheWaterRises: RichTextDoc = {
       type: 'card',
       attrs: {
         kind: 'service',
-        href: '/services/mobile',
+        href: '/platforms/mobile',
         title: 'Mobile apps',
         mediaId: null,
         asset: 'menu-mobile.webp',

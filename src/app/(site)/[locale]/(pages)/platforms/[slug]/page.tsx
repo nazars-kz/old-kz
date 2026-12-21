@@ -1,7 +1,7 @@
 import { createCollectionItemRoute } from '@/core/collections/item-route';
-import { ServiceView } from '@/site/pages/service';
+import { PlatformView } from '@/site/pages/platform';
 
-const route = createCollectionItemRoute('services', ServiceView);
+const route = createCollectionItemRoute('platforms', PlatformView);
 
 export default route.Page;
 export const generateMetadata = route.generateMetadata;

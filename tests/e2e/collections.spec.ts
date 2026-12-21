@@ -40,8 +40,8 @@ async function chooseStatus(page: Page, label: 'Published' | 'Draft (only staff 
 
 test.describe.serial('collections', () => {
   const stamp = Date.now();
-  const title = `E2E service ${stamp}`;
-  const slug = `e2e-service-${stamp}`;
+  const title = `E2E platform ${stamp}`;
+  const slug = `e2e-platform-${stamp}`;
   const renamed = `${slug}-renamed`;
   let editorUrl = '';
 
@@ -49,10 +49,10 @@ test.describe.serial('collections', () => {
     page,
   }) => {
     await login(page, E2E_MANAGER);
-    await page.goto(admin('/pages/collections/services'));
-    await page.getByRole('button', { name: 'New service' }).click();
+    await page.goto(admin('/pages/collections/platforms'));
+    await page.getByRole('button', { name: 'New platform' }).click();
     await expect(page).toHaveURL(
-      adminRe(String.raw`\/pages\/collections\/services\/[0-9a-f-]{36}$`),
+      adminRe(String.raw`\/pages\/collections\/platforms\/[0-9a-f-]{36}$`),
     );
     await expect(page.locator('form[data-hydrated]')).toBeVisible();
     editorUrl = page.url();
@@ -63,8 +63,8 @@ test.describe.serial('collections', () => {
     await saveButton(page).click();
     await expect(page.getByText('Saved as a draft (not visible on the site).')).toBeVisible();
 
-    expect((await visit(page, `/services/${slug}`)).status).toBe(404);
-    expect((await visit(page, '/services')).html).not.toContain(title);
+    expect((await visit(page, `/platforms/${slug}`)).status).toBe(404);
+    expect((await visit(page, '/platforms')).html).not.toContain(title);
     expect(await sitemap(page)).not.toContain(slug);
 
     // Staff preview (Draft Mode) shows the draft with a notice; leaving it restores the 404.
@@ -84,17 +84,17 @@ test.describe.serial('collections', () => {
     await saveButton(page).click();
     await expect(page.getByText('Saved. The live site updates in a few seconds.')).toBeVisible();
 
-    await expect.poll(async () => (await visit(page, `/services/${slug}`)).status).toBe(200);
-    expect((await visit(page, '/services')).html).toContain(title);
+    await expect.poll(async () => (await visit(page, `/platforms/${slug}`)).status).toBe(200);
+    expect((await visit(page, '/platforms')).html).toContain(title);
     const map = await sitemap(page);
-    expect(map).toContain(`/services/${slug}</loc>`);
+    expect(map).toContain(`/platforms/${slug}</loc>`);
   });
 
   test('the list has real URLs; pages beyond the last one are 404', async ({ page }) => {
     // Everything fits on one page.
-    expect((await visit(page, '/services?page=1')).status).toBe(200);
-    expect((await visit(page, '/services?page=2')).status).toBe(404);
-    expect((await visit(page, '/services?page=0')).status).toBe(404);
+    expect((await visit(page, '/platforms?page=1')).status).toBe(200);
+    expect((await visit(page, '/platforms?page=2')).status).toBe(404);
+    expect((await visit(page, '/platforms?page=0')).status).toBe(404);
   });
 
   test('changing the slug redirects the old URL with 308', async ({ page }) => {
@@ -106,11 +106,11 @@ test.describe.serial('collections', () => {
 
     await expect
       .poll(async () => {
-        const old = await visit(page, `/services/${slug}`);
+        const old = await visit(page, `/platforms/${slug}`);
         return `${old.status} ${old.location}`;
       })
-      .toMatch(new RegExp(`^308 .*/services/${renamed}$`));
-    expect((await visit(page, `/services/${renamed}`)).status).toBe(200);
+      .toMatch(new RegExp(`^308 .*/platforms/${renamed}$`));
+    expect((await visit(page, `/platforms/${renamed}`)).status).toBe(200);
   });
 
   test('a concurrent edit is detected and a revision can be restored', async ({ browser }) => {
@@ -135,29 +135,29 @@ test.describe.serial('collections', () => {
     await expect(first.getByText('Revision restored.')).toBeVisible();
     await expect(titleInput(first)).toHaveValue(title);
     await expect
-      .poll(async () => (await visit(first, `/services/${renamed}`)).html)
+      .poll(async () => (await visit(first, `/platforms/${renamed}`)).html)
       .toContain(`>${title}<`);
     await first.close();
     await second.close();
   });
 
-  test('deleting a service: 404, gone from the sitemap, the activity log shows its title', async ({
+  test('deleting a platform: 404, gone from the sitemap, the activity log shows its title', async ({
     page,
   }) => {
     await login(page, E2E_ADMIN);
     await openEditor(page, editorUrl);
     await page.getByRole('button', { name: 'Delete' }).click();
     await page.getByRole('alertdialog').getByRole('button', { name: 'Delete' }).click();
-    await expect(page).toHaveURL(adminRe(String.raw`\/pages\/collections\/services$`));
+    await expect(page).toHaveURL(adminRe(String.raw`\/pages\/collections\/platforms$`));
 
-    await expect.poll(async () => (await visit(page, `/services/${renamed}`)).status).toBe(404);
+    await expect.poll(async () => (await visit(page, `/platforms/${renamed}`)).status).toBe(404);
     // The proxy refreshes its view of published slugs and redirects within seconds.
-    await expect.poll(async () => (await visit(page, `/services/${slug}`)).status).toBe(404);
+    await expect.poll(async () => (await visit(page, `/platforms/${slug}`)).status).toBe(404);
     expect(await sitemap(page)).not.toContain(renamed);
 
     await page.goto(admin('/security/activity'));
     const audit = page.getByRole('table', { name: 'Activity' });
     await expect(audit).toContainText('Deleted an item');
-    await expect(audit).toContainText(`Services: ${title}`);
+    await expect(audit).toContainText(`Platforms: ${title}`);
   });
 });

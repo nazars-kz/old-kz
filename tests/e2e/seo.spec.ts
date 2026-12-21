@@ -52,7 +52,7 @@ test.describe.serial('SEO and i18n', () => {
     const sitemap = await (await visitor.get('/sitemap.xml')).text();
     expect(sitemap).toMatch(/<loc>[^<]*\/about-us<\/loc>/);
     expect(sitemap).toMatch(/<loc>[^<]*\/cases\/tach<\/loc>/);
-    expect(sitemap).toMatch(/<loc>[^<]*\/services\/saas<\/loc>/);
+    expect(sitemap).toMatch(/<loc>[^<]*\/platforms\/saas<\/loc>/);
     expect(sitemap).toMatch(/hreflang="en"/);
     await visitor.dispose();
   });

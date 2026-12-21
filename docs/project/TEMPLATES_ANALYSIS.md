@@ -2,11 +2,11 @@
 
 Sources (`design/`, standalone HTML prototypes with fonts and images inlined as base64):
 
-| File | Page | Page type |
-|---|---|---|
-| `design/templates/saas.html` | SaaS UI/UX Design Agency | Platform page |
-| `design/templates/healthcare.html` | Healthcare UI/UX Design Agency | Industry page |
-| `design/templates/product-redesign.html` | Product Redesign for SaaS & B2B Products | Service page |
+| File                                     | Page                                     | Page type     |
+| ---------------------------------------- | ---------------------------------------- | ------------- |
+| `design/templates/saas.html`             | SaaS UI/UX Design Agency                 | Platform page |
+| `design/templates/healthcare.html`       | Healthcare UI/UX Design Agency           | Industry page |
+| `design/templates/product-redesign.html` | Product Redesign for SaaS & B2B Products | Service page  |
 
 Design language: English. Viewports: one responsive file per page (breakpoints 1100 / 900 /
 720 px, fluid type with `clamp()`), checked at 1440 and 390.
@@ -15,12 +15,12 @@ The prototypes link to `home.html`, `/services`, `/industries`, `/platforms`, `/
 
 ## Pages
 
-| # | Page | Proposed path | Parent | Source | Notes |
-|---|------|---------------|--------|--------|-------|
-| 1 | SaaS & web apps | `/platforms/saas` | Platforms | saas.html | template for all platforms (SaaS, Mobile apps, Websites) |
-| 2 | Healthcare | `/industries/healthcare` | Industries | healthcare.html | template for all industries (11 listed: Healthcare, Logistics, Fintech, HR, AI, Energy, Sales, Proptech, Social, Marketing, Retail, Web3) |
-| 3 | Product redesign | `/services/product-redesign` | Services | product-redesign.html | template for all services (5 listed: Product redesign, Pre-launch, UX audit, Design systems, Team extension) |
-| — | Home, list pages, cases, about, contact, legal, 404 | — | — | not designed | links exist in header/footer |
+| #   | Page                                                | Proposed path                | Parent     | Source                | Notes                                                                                                                                     |
+| --- | --------------------------------------------------- | ---------------------------- | ---------- | --------------------- | ----------------------------------------------------------------------------------------------------------------------------------------- |
+| 1   | SaaS & web apps                                     | `/platforms/saas`            | Platforms  | saas.html             | template for all platforms (SaaS, Mobile apps, Websites)                                                                                  |
+| 2   | Healthcare                                          | `/industries/healthcare`     | Industries | healthcare.html       | template for all industries (11 listed: Healthcare, Logistics, Fintech, HR, AI, Energy, Sales, Proptech, Social, Marketing, Retail, Web3) |
+| 3   | Product redesign                                    | `/services/product-redesign` | Services   | product-redesign.html | template for all services (5 listed: Product redesign, Pre-launch, UX audit, Design systems, Team extension)                              |
+| —   | Home, list pages, cases, about, contact, legal, 404 | —                            | —          | not designed          | links exist in header/footer                                                                                                              |
 
 ## Sections per page
 
@@ -68,106 +68,112 @@ Order per page:
 
 ## Component inventory
 
-| Component | Layer | Variants / sizes | Appears on | Notes |
-|-----------|-------|------------------|------------|-------|
-| Button | primitive | solid (ink 7% bg), line (1px outline) · with arrow | hero, CTA (all pages) | radius 6px, 16px/500, magnetic on pointer |
-| TextLink | primitive | with arrow | ~10 per page | arrow nudges on hover |
-| Label (eyebrow) | primitive | default (orange square + 13px/500 muted) | every section | |
-| MonoText | primitive | number, tag line, caption | everywhere | Inter 13px muted (mono font defined but overridden to Inter) |
-| Heading | primitive | h1 display, h2 section, h3 card (49 / 32 / 29 / 26 / 22px serif) | everywhere | Nib Pro 300, italic accent via `em` |
-| Arrow icon | primitive | 1.6 / 1.8 stroke | links, cards, rows, tiles | |
-| SectionHeader | pattern | plain, with aside (text + link), with lead | 30+ sections | label + H2 (+ aside) |
-| NumberedItem | pattern | column, specifics, sign | 4 sections | number + serif title + text |
-| IndexRow | pattern | — | Expertise / What we design | link row |
-| LinkCard | pattern | 2–5 per row | 6 sections | serif title + text + arrow |
-| IconTile | pattern | — | Industries | icon + label + arrow |
-| CaseRow | pattern | image left/right | Cases | facts list, highlighted result |
-| ProcessLine + Step | pattern | static, with stage switcher, sticky active | Process | |
-| ReviewSlider + Quote | pattern | — | Reviews | client component |
-| Accordion item | pattern | — | FAQ | native `details` |
-| PartnerCard | pattern | photo + name + role; avatars pair | Hero, CTA | |
-| ClutchBadge | pattern | — | Reviews | |
-| Header | layout | — | all | logo, 4 links, "Let's talk"; **no mobile menu** (links hidden < 900px) |
-| Footer | layout | dark | all | brand line, about, Studio links, Elsewhere (socials), email, legal links |
+| Component            | Layer     | Variants / sizes                                                 | Appears on                 | Notes                                                                    |
+| -------------------- | --------- | ---------------------------------------------------------------- | -------------------------- | ------------------------------------------------------------------------ |
+| Button               | primitive | solid (ink 7% bg), line (1px outline) · with arrow               | hero, CTA (all pages)      | radius 6px, 16px/500, magnetic on pointer                                |
+| TextLink             | primitive | with arrow                                                       | ~10 per page               | arrow nudges on hover                                                    |
+| Label (eyebrow)      | primitive | default (orange square + 13px/500 muted)                         | every section              |                                                                          |
+| MonoText             | primitive | number, tag line, caption                                        | everywhere                 | Inter 13px muted (mono font defined but overridden to Inter)             |
+| Heading              | primitive | h1 display, h2 section, h3 card (49 / 32 / 29 / 26 / 22px serif) | everywhere                 | Nib Pro 300, italic accent via `em`                                      |
+| Arrow icon           | primitive | 1.6 / 1.8 stroke                                                 | links, cards, rows, tiles  |                                                                          |
+| SectionHeader        | pattern   | plain, with aside (text + link), with lead                       | 30+ sections               | label + H2 (+ aside)                                                     |
+| NumberedItem         | pattern   | column, specifics, sign                                          | 4 sections                 | number + serif title + text                                              |
+| IndexRow             | pattern   | —                                                                | Expertise / What we design | link row                                                                 |
+| LinkCard             | pattern   | 2–5 per row                                                      | 6 sections                 | serif title + text + arrow                                               |
+| IconTile             | pattern   | —                                                                | Industries                 | icon + label + arrow                                                     |
+| CaseRow              | pattern   | image left/right                                                 | Cases                      | facts list, highlighted result                                           |
+| ProcessLine + Step   | pattern   | static, with stage switcher, sticky active                       | Process                    |                                                                          |
+| ReviewSlider + Quote | pattern   | —                                                                | Reviews                    | client component                                                         |
+| Accordion item       | pattern   | —                                                                | FAQ                        | native `details`                                                         |
+| PartnerCard          | pattern   | photo + name + role; avatars pair                                | Hero, CTA                  |                                                                          |
+| ClutchBadge          | pattern   | —                                                                | Reviews                    |                                                                          |
+| Header               | layout    | —                                                                | all                        | logo, 4 links, "Let's talk"; **no mobile menu** (links hidden < 900px)   |
+| Footer               | layout    | dark                                                             | all                        | brand line, about, Studio links, Elsewhere (socials), email, legal links |
 
 ## Design tokens (candidates)
 
 ### Colors
-| Value | Where used | Proposed role |
-|-------|-----------|---------------|
-| #FFFFFF | page | background |
-| #14171C | text, footer bg | foreground / inverse bg |
-| rgba(20,23,28,.56) | secondary text | muted foreground |
-| rgba(20,23,28,.07) | solid button bg | subtle |
-| #E4E4E4 / rgba(20,23,28,.1) | thin lines | border |
-| #F6F5F2 | process band (soft gradient) | soft surface |
-| #FC814A / #E5622A | label square, numbers, dots, growth line, stars | accent / accent-strong |
-| rgba(255,255,255,.86 / .6) | footer text | inverse foreground / inverse muted |
+
+| Value                       | Where used                                      | Proposed role                      |
+| --------------------------- | ----------------------------------------------- | ---------------------------------- |
+| #FFFFFF                     | page                                            | background                         |
+| #14171C                     | text, footer bg                                 | foreground / inverse bg            |
+| rgba(20,23,28,.56)          | secondary text                                  | muted foreground                   |
+| rgba(20,23,28,.07)          | solid button bg                                 | subtle                             |
+| #E4E4E4 / rgba(20,23,28,.1) | thin lines                                      | border                             |
+| #F6F5F2                     | process band (soft gradient)                    | soft surface                       |
+| #FC814A / #E5622A           | label square, numbers, dots, growth line, stars | accent / accent-strong             |
+| rgba(255,255,255,.86 / .6)  | footer text                                     | inverse foreground / inverse muted |
 
 ### Typography (fluid between 390 and 1440)
-| Style | Family | Weight | Size desktop / mobile | Line height | Letter spacing | Where |
-|-------|--------|--------|-----------------------|-------------|----------------|-------|
-| display | Nib Pro | 300 | 86 / 44 | 1.0 | -0.025em | H1 |
-| h2 | Nib Pro | 300 | 48 / 32 | 1.06 | -0.025em | section titles |
-| case-title | Nib Pro | 300 | 49 / 32 | 1.02 | -0.025em | case name |
-| quote | Nib Pro | 300 | 46 / 28 | 1.14 | -0.025em | reviews |
-| h3-lg | Nib Pro | 300 | 32 / 24 | 1.08 | -0.03em | index rows, footer brand line |
-| h3 | Nib Pro | 300 | 29 / 24 | 1.06 | -0.025em | columns |
-| h3-sm | Nib Pro | 300 | 27 / 22 | 1.15 | -0.025em | FAQ, cards (26/22), crumb (26/20) |
-| lead | Inter | 400 | 21 / 19 | 1.45 | -0.012em | hero lead |
-| body | Inter | 400 | 15.5 / 15 | 1.6 | 0 | texts |
-| small | Inter | 400 | 15 | 1.5 | 0 | card text, facts |
-| ui | Inter | 500 | 16 / 15 | normal | -0.005em | buttons, links, nav |
-| label | Inter | 500 | 13 | 1 | 0 | eyebrows |
-| mono | Inter | 400 | 13 | 1.2 | 0 | numbers, tags |
-Fonts embedded: Nib Pro (300, 300 italic, 400, 400 italic, 600; **commercial font**), Newsreader
-(fallback), Inter 400/500, Google Sans Flex and JetBrains Mono (embedded but not visible).
+
+| Style                                                                                            | Family  | Weight | Size desktop / mobile | Line height | Letter spacing | Where                             |
+| ------------------------------------------------------------------------------------------------ | ------- | ------ | --------------------- | ----------- | -------------- | --------------------------------- |
+| display                                                                                          | Nib Pro | 300    | 86 / 44               | 1.0         | -0.025em       | H1                                |
+| h2                                                                                               | Nib Pro | 300    | 48 / 32               | 1.06        | -0.025em       | section titles                    |
+| case-title                                                                                       | Nib Pro | 300    | 49 / 32               | 1.02        | -0.025em       | case name                         |
+| quote                                                                                            | Nib Pro | 300    | 46 / 28               | 1.14        | -0.025em       | reviews                           |
+| h3-lg                                                                                            | Nib Pro | 300    | 32 / 24               | 1.08        | -0.03em        | index rows, footer brand line     |
+| h3                                                                                               | Nib Pro | 300    | 29 / 24               | 1.06        | -0.025em       | columns                           |
+| h3-sm                                                                                            | Nib Pro | 300    | 27 / 22               | 1.15        | -0.025em       | FAQ, cards (26/22), crumb (26/20) |
+| lead                                                                                             | Inter   | 400    | 21 / 19               | 1.45        | -0.012em       | hero lead                         |
+| body                                                                                             | Inter   | 400    | 15.5 / 15             | 1.6         | 0              | texts                             |
+| small                                                                                            | Inter   | 400    | 15                    | 1.5         | 0              | card text, facts                  |
+| ui                                                                                               | Inter   | 500    | 16 / 15               | normal      | -0.005em       | buttons, links, nav               |
+| label                                                                                            | Inter   | 500    | 13                    | 1           | 0              | eyebrows                          |
+| mono                                                                                             | Inter   | 400    | 13                    | 1.2         | 0              | numbers, tags                     |
+| Fonts embedded: Nib Pro (300, 300 italic, 400, 400 italic, 600; **commercial font**), Newsreader |
+| (fallback), Inter 400/500, Google Sans Flex and JetBrains Mono (embedded but not visible).       |
 
 ### Layout
+
 Container: max 1600px content, side padding clamp(24px, 3.9vw, 72px) (56px at 1440).
 Section spacing: clamp(128px, 14vw, 240px) top on desktop, 128px mobile. Radii 6px (buttons), 8 / 12px.
 Thin 1px lines everywhere. Breakpoints: 1100, 900, 720.
 
 ## Content model
 
-| Content | Where | Proposed model | Certain? |
-|---------|-------|----------------|----------|
-| Platform pages (SaaS, Mobile, Websites) | /platforms/* | collection "Platforms", one template | ask |
-| Industry pages (12) | /industries/* | collection "Industries", one template | ask |
-| Service pages (5) | /services/* | collection "Services", one template | ask |
-| Case studies | Cases block on every page | collection "Cases" (picked per page); detail page not designed | ask |
-| Reviews | Reviews block on every page | collection "Reviews" (picked per page) or shared list | ask |
-| Partners (2 people) | Hero, CTA | global "Studio" (partners, Clutch rating, CTA facts) | yes |
-| Header links, footer, email, socials, legal links | all pages | global | yes |
-| FAQ, problems, specifics, process | per page | list fields of each page | yes |
+| Content                                           | Where                       | Proposed model                                                 | Certain? |
+| ------------------------------------------------- | --------------------------- | -------------------------------------------------------------- | -------- |
+| Platform pages (SaaS, Mobile, Websites)           | /platforms/*                | collection "Platforms", one template                           | ask      |
+| Industry pages (12)                               | /industries/*               | collection "Industries", one template                          | ask      |
+| Service pages (5)                                 | /services/*                 | collection "Services", one template                            | ask      |
+| Case studies                                      | Cases block on every page   | collection "Cases" (picked per page); detail page not designed | ask      |
+| Reviews                                           | Reviews block on every page | collection "Reviews" (picked per page) or shared list          | ask      |
+| Partners (2 people)                               | Hero, CTA                   | global "Studio" (partners, Clutch rating, CTA facts)           | yes      |
+| Header links, footer, email, socials, legal links | all pages                   | global                                                         | yes      |
+| FAQ, problems, specifics, process                 | per page                    | list fields of each page                                       | yes      |
 
 ## Forms
+
 None in the designs. Every "Let's talk / Discuss your project" goes to `#talk` (CTA block) whose
 button links to `#`. A contact form or a booking link (Calendly etc.) is needed: ask.
 
 ## Motion & interactions
 
-| Page / element | Trigger | What changes | Duration · easing | Repeats | Built? |
-|---|---|---|---|---|---|
-| Page | load (after fonts) | crumb, H1 lines (mask rise), lead, buttons, partners fade/rise with per-item delay (--t 200–1250ms) | ~900ms · cubic-bezier(.16,1,.3,1) | once | |
-| Hero canvas | always while visible | SaaS growth lines / Healthcare pulse (pointer lifts threads) / Redesign tangle → order | rAF | loop | |
-| Section H2 | scroll into view | split into lines, each line rises from a mask | ~900ms · .16,1,.3,1 · stagger | once | |
-| `data-rv` blocks, list items | scroll into view | fade + rise, list items one by one; photos clip reveal | ~800ms · stagger | once | |
-| Buttons (`data-mag`) | pointer near | drift toward cursor, spring back | smoothed | — | |
-| Buttons / links / cards / rows / tiles | hover | bg/line change, arrow nudges right | ~300ms | — | |
-| Case image | hover | soft wave (SVG displacement) | 900ms | — | |
-| Process stage cards (SaaS) | click / arrows | swaps steps 1–2 | — | — | |
-| Process (Redesign) | scroll | step under reading line becomes active | — | — | |
-| Reviews | autoplay 10s, prev/next, swipe, arrows | quote words fade in, ring progress | — | loop (pauses on hover) | |
-| FAQ | click | opens/closes answer, plus → minus | — | — | |
-| Smooth scroll | wheel | Lenis (from CDN) | lerp .085 | — | drop (CDN, weight) |
-| All | prefers-reduced-motion | animations off | — | — | |
+| Page / element                         | Trigger                                | What changes                                                                                        | Duration · easing                 | Repeats                | Built?             |
+| -------------------------------------- | -------------------------------------- | --------------------------------------------------------------------------------------------------- | --------------------------------- | ---------------------- | ------------------ |
+| Page                                   | load (after fonts)                     | crumb, H1 lines (mask rise), lead, buttons, partners fade/rise with per-item delay (--t 200–1250ms) | ~900ms · cubic-bezier(.16,1,.3,1) | once                   |                    |
+| Hero canvas                            | always while visible                   | SaaS growth lines / Healthcare pulse (pointer lifts threads) / Redesign tangle → order              | rAF                               | loop                   |                    |
+| Section H2                             | scroll into view                       | split into lines, each line rises from a mask                                                       | ~900ms · .16,1,.3,1 · stagger     | once                   |                    |
+| `data-rv` blocks, list items           | scroll into view                       | fade + rise, list items one by one; photos clip reveal                                              | ~800ms · stagger                  | once                   |                    |
+| Buttons (`data-mag`)                   | pointer near                           | drift toward cursor, spring back                                                                    | smoothed                          | —                      |                    |
+| Buttons / links / cards / rows / tiles | hover                                  | bg/line change, arrow nudges right                                                                  | ~300ms                            | —                      |                    |
+| Case image                             | hover                                  | soft wave (SVG displacement)                                                                        | 900ms                             | —                      |                    |
+| Process stage cards (SaaS)             | click / arrows                         | swaps steps 1–2                                                                                     | —                                 | —                      |                    |
+| Process (Redesign)                     | scroll                                 | step under reading line becomes active                                                              | —                                 | —                      |                    |
+| Reviews                                | autoplay 10s, prev/next, swipe, arrows | quote words fade in, ring progress                                                                  | —                                 | loop (pauses on hover) |                    |
+| FAQ                                    | click                                  | opens/closes answer, plus → minus                                                                   | —                                 | —                      |                    |
+| Smooth scroll                          | wheel                                  | Lenis (from CDN)                                                                                    | lerp .085                         | —                      | drop (CDN, weight) |
+| All                                    | prefers-reduced-motion                 | animations off                                                                                      | —                                 | —                      |                    |
 
 ## Third-party
+
 - Lenis from cdn.jsdelivr.net (will be replaced by native scroll or a small local helper).
 - Clutch logo/rating (static, no widget).
 
 ## Gaps and assumptions
+
 - No mobile menu: nav links disappear below 900px. Proposed: a burger menu in the same style.
 - Home, list pages (Services, Industries, Platforms, Cases), case detail, About, Contact,
   Insights, legal pages, 404 are not designed.
@@ -177,6 +183,7 @@ button links to `#`. A contact form or a booking link (Calendly etc.) is needed:
 - Font licence for Nib Pro must be confirmed for web use.
 
 ## Open questions
+
 1. Template pages for all services / industries / platforms, added in the admin?
 2. Cases and reviews as shared lists picked per page? Case detail pages exist elsewhere?
 3. What should "Let's talk" do: contact form, booking link, email?

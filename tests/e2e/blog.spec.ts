@@ -85,7 +85,7 @@ test.describe('Insights (blog)', () => {
     await expect(page.locator('.ar-quote .ar-quote__name')).toHaveText('Vlad Kyrieiev');
     const cards = page.locator('a.ar-ref');
     await expect(cards).toHaveCount(2);
-    await expect(cards.first()).toHaveAttribute('href', '/services/saas');
+    await expect(cards.first()).toHaveAttribute('href', '/platforms/saas');
     await expect(cards.first().locator('.ar-ref__kind')).toHaveText('Service');
 
     // About the author: filled from the author chosen in the article (photo and text), not part of the text.

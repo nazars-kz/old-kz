@@ -191,6 +191,25 @@ export const uiTexts = defineUiTexts({
         partnersLabel: 'Name of the scrolling partner logos (read by screen readers)',
       },
     },
+    editorial: {
+      label: 'Platform, industry and service pages',
+      texts: {
+        breadcrumb: 'Name of the breadcrumbs (read by screen readers)',
+        discuss: 'Main button of the top and “Let’s talk” blocks (opens the contact panel)',
+        allProjects: 'Link next to the case studies title',
+        viewCase: 'Link under a case study',
+        did: 'Case study: first row label',
+        problem: 'Case study: second row label',
+        result: 'Case study: third row label',
+        askQuestion: 'Link under the FAQ title (opens the contact panel)',
+        previousReview: 'Reviews: previous button (read by screen readers)',
+        nextReview: 'Reviews: next button (read by screen readers)',
+        reviewOf: 'Reviews: a mark on the line, e.g. “Review 1 of 3” (read by screen readers)',
+        reviews: 'Reviews: name of the line with the marks (read by screen readers)',
+        seeCase: 'Reviews: the case card (read by screen readers)',
+        stages: 'Process: name of the stage cards (read by screen readers)',
+      },
+    },
     cases: {
       label: 'Case studies',
       texts: {

@@ -698,8 +698,8 @@ export const tachCase = definePage({
         title: 'About the Tach project',
         text: 'Tach is a digital platform that simplifies financial and operational tasks for owner-operators, carriers and vendors in the logistics industry. It brings banking tools, earnings tracking, financial analytics, a vendor marketplace and asset management for trucks and trailers into one product.\nK&Z Design created the brand identity and designed the mobile app and the web portal for drivers, vendors and service providers: analysis and research, wireframes, UI/UX design, the website and product design support, in four and a half months.',
         links: [
-          { label: 'Mobile app design services', href: '/services/mobile', external: false },
-          { label: 'SaaS and web app design services', href: '/services/saas', external: false },
+          { label: 'Mobile app design services', href: '/platforms/mobile', external: false },
+          { label: 'SaaS and web app design services', href: '/platforms/saas', external: false },
           { label: 'All case studies', href: '/cases', external: false },
         ],
       },

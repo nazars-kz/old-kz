@@ -71,9 +71,11 @@ Breadcrumbs, Marquee, LeaderCard, FounderCard, FeatureCard, ProcessStep, filter 
 
 ## Architecture notes
 
-- **Services are a collection** (`services`, list page `/services`, items `/services/<slug>`): one page template, editors add new
-  services in the admin and they appear in the Services menu, the mobile menu and (later) the Home tabs. The old live URLs
-  `/saas`, `/mobile`, `/web` get 301 redirects when the domain moves.
+- **Platforms are a collection** (`platforms`, list page `/platforms`, items `/platforms/<slug>`): one editorial template
+  (the SaaS design), editors add new platforms in the admin and they appear in the Services menu, the mobile menu and the
+  Home tabs. It replaced the old `services` collection (`/services/saas|mobile|web`); `/services/<slug>` is reused by the
+  Product redesign template. No redirects from the old `/services/*` URLs: the site is not live in production yet. The
+  old live URLs `/saas`, `/mobile`, `/web` get 301 redirects when the domain moves.
 - **Cases are a collection** (`/cases/<slug>`); old live URLs `/<slug>` get 301 redirects when the domain moves.
 - **Placeholder pages** (`src/content/pages/placeholders.ts`) are real registered pages (menu, SEO, admin) until their content
   is delivered; replace an entry with a full page definition when its page is built.
@@ -112,13 +114,25 @@ Breadcrumbs, Marquee, LeaderCard, FounderCard, FeatureCard, ProcessStep, filter 
 | Case card               | `src/site/components/case-card.tsx`                                 | now with an optional phone cover                                         |
 | Case page sections      | `src/site/sections/case-*.tsx`, `other-cases.tsx`, `cases-hero.tsx` | details, screens, feedback, CTA, other cases, hero                       |
 
-## Added with the service template
+## Editorial page templates (`src/site/editorial/`, styles `src/site/theme/editorial.css`)
 
-| Component                  | File                                      | Notes                                                                             |
-| -------------------------- | ----------------------------------------- | --------------------------------------------------------------------------------- |
-| Partner marquee            | `src/site/components/partner-marquee.tsx` | three copies of the logos, moved by script at 80 px/s, still with "reduce motion" |
-| Case card, stacked variant | `src/site/components/case-card.tsx`       | `stacked`: name, text and tags one under another (service pages, next service)    |
-| Service page sections      | `src/site/sections/service-*.tsx`         | hero, about, features, cases, idea, process, partners, next                       |
+Built for the platform template (SaaS); the industry and service templates reuse them. Fonts: Nib Pro + Inter
+(`editorialFontVariables` in `src/site/theme/fonts.ts`). All classes are prefixed `ed-`.
+
+| Component                                                                                 | File                   | Notes                                                                                                                            |
+| ----------------------------------------------------------------------------------------- | ---------------------- | -------------------------------------------------------------------------------------------------------------------------------- |
+| `EditorialRoot` (client)                                                                  | `motion.tsx`           | `div.ed` wrapper; scroll reveals for `[data-rv]` (`reveal()`, `staggered()`) and `.ed-clip` pictures                             |
+| `EdLink`, `EdButton`, `EdTextLink`, `Label`, `Arrow`, `Emphasis`                          | `parts.tsx`            | links localize internal paths, `drawer` opens the contact panel; `*word*` in a title becomes italic                              |
+| `SectionHead`, `EdSection`, `EdAnchor`                                                    | `parts.tsx`            | section label + title + aside; fixed anchor ids (`work`, `process`, `faq`, `talk`…)                                              |
+| `SplitTitle` (client)                                                                     | `split-title.tsx`      | splits a heading into measured lines that rise in turn                                                                           |
+| `HeroLines` (client)                                                                      | `hero-lines.tsx`       | canvas lines behind the hero: `growth`, `pulse`, `tangle` (chosen per page); pauses off-screen, still frame with "reduce motion" |
+| `ProcessSwitcher` (client)                                                                | `process-switcher.tsx` | stage radio group (arrow keys), steps of the current stage                                                                       |
+| `ReviewSlider` (client)                                                                   | `review-slider.tsx`    | quotes word by word, thread with ticks, 8 s autoplay, swipe, arrow keys                                                          |
+| `IndustryIcon`                                                                            | `industry-icons.tsx`   | the 12 industry icons of the design (`INDUSTRY_ICONS` in `src/content/editorial.ts`)                                             |
+| Sections: hero, cases, columns, rows, specifics, cards, process, tiles, reviews, FAQ, CTA | `sections.tsx`         | each takes plain content props; empty rows/values are hidden                                                                     |
+
+Shared content: `studio` shared section (partners, Clutch rating, CTA facts and note, people), UI strings in the `editorial`
+namespace of `src/site/messages/en.json`.
 
 ## Added with About us
 

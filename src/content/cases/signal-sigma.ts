@@ -710,7 +710,7 @@ export const signalSigmaCase = definePage({
         title: 'About the Signal Sigma project',
         text: 'Signal Sigma is an investment research and portfolio tracking platform for individual traders and professional strategists. It is not a brokerage: investors use it to research stocks, test strategies with backtests, keep a trading journal and follow their portfolios before they place trades with their brokers.\nK&Z Design designed the web app from research to developer handoff: user flows and information architecture, the stock screener with custom metrics, watchlists, orders and trades, technical and fundamental analysis, the blog and journal, and a design system that keeps dense financial data easy to read.\nAfter launch, the average session grew 40% longer, onboarding completion rose by 25% and the product reached an NPS of 85.',
         links: [
-          { label: 'SaaS and web app design services', href: '/services/saas', external: false },
+          { label: 'SaaS and web app design services', href: '/platforms/saas', external: false },
           { label: 'All case studies', href: '/cases', external: false },
         ],
       },

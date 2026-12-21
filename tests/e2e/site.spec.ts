@@ -7,8 +7,8 @@ const PAGES: readonly { path: string; h1: string | RegExp | null }[] = [
   { path: '/about-us', h1: null },
   { path: '/cases', h1: null },
   { path: '/cases/tach', h1: /^Tach – Banking & Operations Platform for Logistics$/ },
-  { path: '/services', h1: null },
-  { path: '/services/saas', h1: 'SaaS, Web App, Software' },
+  { path: '/platforms', h1: null },
+  { path: '/platforms/saas', h1: 'SaaS UI/UX design agency' },
   { path: '/approach', h1: 'Approach' },
   { path: '/reviews', h1: null },
   { path: '/contact-us', h1: null },
@@ -62,7 +62,7 @@ test.describe('site', () => {
     await page.waitForLoadState('networkidle'); // hydrated: the Services button opens its panel
     await nav.getByRole('button', { name: 'Services' }).click();
     await page.locator('#mega-services').getByRole('link', { name: 'Mobile apps' }).click();
-    await expect(page).toHaveURL(/\/services\/mobile$/);
+    await expect(page).toHaveURL(/\/platforms\/mobile$/);
   });
 
   test('the site is English only: no redirect from the browser language, crawlers get 200', async ({
@@ -91,6 +91,6 @@ test.describe('site', () => {
 
   test('an unknown case study or service is a 404', async ({ request }) => {
     expect((await request.get('/cases/nope')).status()).toBe(404);
-    expect((await request.get('/services/nope')).status()).toBe(404);
+    expect((await request.get('/platforms/nope')).status()).toBe(404);
   });
 });

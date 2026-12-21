@@ -859,8 +859,8 @@ export const tourenCase = definePage({
         title: 'About the Touren project',
         text: 'Touren is an off-road trail navigation app for adventure riders, outdoor enthusiasts and competitive racers, with a website that presents the app and invites riders to join it.\nK&Z Design designed the mobile app and the website: research, personas and competitor analysis, information architecture, a visual design system and support during development. Riders explore trails on an interactive map, follow routes with live tracking, join missions and skill sections, earn badges and TrailCoins, and share condition reports and hazard alerts with the community.\nThe project grew to more than 120 mobile screens and 16 user flows, delivered in two milestones.',
         links: [
-          { label: 'Mobile app design services', href: '/services/mobile', external: false },
-          { label: 'Website design services', href: '/services/web', external: false },
+          { label: 'Mobile app design services', href: '/platforms/mobile', external: false },
+          { label: 'Website design services', href: '/platforms/web', external: false },
           { label: 'All case studies', href: '/cases', external: false },
         ],
       },
