@@ -8,10 +8,9 @@ import { getTranslations } from 'next-intl/server';
 import type { CollectionItemViewProps } from '@/core/collections/item-route';
 import { getCollectionList } from '@/core/collections/loader';
 import { getPageContent } from '@/core/content/loader';
-import { localizeHref } from '@/core/i18n/href';
-import { caseExists } from '@/content/cases';
 
 import { PreviewNotice } from '../components/preview-notice';
+import { linkIndustryTiles } from '../editorial/industry-links';
 import { EditorialRoot } from '../editorial/motion';
 import { EdAnchor } from '../editorial/parts';
 import {
@@ -27,13 +26,16 @@ import {
   EditorialSpecifics,
   EditorialTiles,
 } from '../editorial/sections';
+import {
+  caseRows,
+  clutchBadge,
+  heroPartners,
+  reviewLabels,
+  reviewSlides,
+  specificsItems,
+} from '../editorial/view-data';
 import { pagePath } from '../navigation';
 import { editorialFontVariables } from '../theme/fonts';
-
-/** The case study page of a slug, if it exists. */
-function caseHref(slug: string): string | null {
-  return slug && caseExists(slug) ? `${pagePath('cases')}/${slug}` : null;
-}
 
 export async function PlatformView({
   item,
@@ -50,21 +52,10 @@ export async function PlatformView({
   const listPath = pagePath('platforms');
   const contact = { href: pagePath('contact-us'), label: t('discuss') };
 
-  const reviews = await Promise.all(
-    c.reviews.map(async (review) => {
-      const href = caseHref(review.caseSlug);
-      return {
-        quote: review.quote,
-        photo: review.photo,
-        name: review.name,
-        role: review.role,
-        caseName: review.caseName,
-        caseImage: review.caseImage,
-        caseHref: href ? await localizeHref(href, locale) : `#${EdAnchor.cases}`,
-        caseLabel: t('seeCase', { name: review.caseName || review.name }),
-      };
-    }),
-  );
+  const [reviews, industries] = await Promise.all([
+    reviewSlides(c.reviews, t, locale),
+    linkIndustryTiles(c.industries, locale),
+  ]);
 
   const others = items
     .filter((other) => other.slug !== item.slug)
@@ -84,11 +75,7 @@ export async function PlatformView({
         text={c.heroText}
         contact={contact}
         secondary={c.heroSecondary}
-        partners={{
-          label: studio.partnersLabel,
-          names: studio.partnersNames,
-          photos: studio.partnersPhotos.map((entry) => entry.photo),
-        }}
+        partners={heroPartners(studio)}
         lines={c.heroLines ?? 'growth'}
       />
       <EditorialCases
@@ -96,22 +83,7 @@ export async function PlatformView({
         title={c.casesTitle}
         text={c.casesText}
         all={{ label: t('allProjects'), href: pagePath('cases') }}
-        rows={c.cases.map((row) => {
-          const href = caseHref(row.caseSlug);
-          return {
-            image: row.image,
-            tag: row.tag,
-            name: row.name,
-            facts: [
-              { term: t('did'), text: row.did },
-              { term: t('problem'), text: row.problem },
-              { term: t('result'), text: row.result },
-            ].filter((fact) => fact.text),
-            href,
-            viewLabel: t('viewCase'),
-            linkLabel: t('seeCase', { name: row.name }),
-          };
-        })}
+        rows={caseRows(c.cases, t)}
       />
       <EditorialColumns
         id={EdAnchor.problems}
@@ -130,7 +102,7 @@ export async function PlatformView({
         label={labels.specifics}
         title={c.specificsTitle}
         text={c.specificsText}
-        items={c.specifics}
+        items={specificsItems(c.specifics)}
       />
       <EditorialCards
         id={EdAnchor.services}
@@ -158,27 +130,14 @@ export async function PlatformView({
         id={EdAnchor.industries}
         label={labels.industries}
         title={c.industriesTitle}
-        items={c.industries}
+        items={industries}
       />
       <EditorialReviews
         label={labels.reviews}
         title={c.reviewsTitle}
-        clutch={{
-          title: studio.clutchTitle,
-          rating: studio.clutchRating,
-          reviews: studio.clutchReviews,
-          link: studio.clutchLink,
-          logoAlt: studio.clutchLink.label,
-        }}
+        clutch={clutchBadge(studio)}
         reviews={reviews}
-        labels={{
-          region: t('reviews'),
-          previous: t('previousReview'),
-          next: t('nextReview'),
-          ticks: reviews.map((_, index) =>
-            t('reviewOf', { current: index + 1, total: reviews.length }),
-          ),
-        }}
+        labels={reviewLabels(t, reviews.length)}
       />
       <EditorialFaq
         label={labels.faq}

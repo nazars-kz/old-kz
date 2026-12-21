@@ -148,6 +148,29 @@ export function EditorialHero({
   );
 }
 
+/** Top of a list page (/platforms, /industries): label, title, lead. */
+export function EditorialListIntro({
+  label,
+  title,
+  text,
+}: {
+  label: string;
+  title: string;
+  text: string;
+}) {
+  return (
+    <section className="ed-sec" aria-labelledby="ed-list-title">
+      <div className="ed-list">
+        <Label>{label}</Label>
+        <h1 id="ed-list-title" className="ed-h1">
+          {title}
+        </h1>
+        {text ? <p className="ed-lead ed-list__lead">{text}</p> : null}
+      </div>
+    </section>
+  );
+}
+
 // ── Case studies ─────────────────────────────────────────────────────────────────────
 
 export interface CaseRow {
@@ -233,6 +256,12 @@ export interface LinkItem extends TextItem {
   link?: LinkValue | null;
 }
 
+export interface TileItem {
+  icon: IndustryIconKey | null;
+  label: string;
+  link?: LinkValue | null;
+}
+
 /** Equal numbered columns (typical problems). */
 export function EditorialColumns({
   id,
@@ -312,7 +341,7 @@ export function EditorialRows({
   );
 }
 
-/** Intro on the left, numbered points on the right (platform specifics). */
+/** Intro on the left, numbered points with optional tags on the right (specifics). */
 export function EditorialSpecifics({
   id,
   label,
@@ -324,7 +353,7 @@ export function EditorialSpecifics({
   label: string;
   title: string;
   text: string;
-  items: readonly TextItem[];
+  items: ReadonlyArray<TextItem & { tags?: readonly string[] }>;
 }) {
   if (items.length === 0) return null;
   return (
@@ -345,6 +374,13 @@ export function EditorialSpecifics({
               <span className="ed-mono">{ordinal(index)}</span>
               <h3>{item.title}</h3>
               {item.text ? <p>{item.text}</p> : null}
+              {item.tags && item.tags.length > 0 ? (
+                <ul className="ed-tags">
+                  {item.tags.map((tag, tagIndex) => (
+                    <li key={tagIndex}>{tag}</li>
+                  ))}
+                </ul>
+              ) : null}
             </div>
           ))}
         </div>
@@ -371,18 +407,24 @@ export function EditorialCards({
   return (
     <EdSection id={id} last={last}>
       {title ? <SectionHead label={label} title={title} gap="md" /> : null}
-      <ul className="ed-cards" style={cssVars({ '--ed-cards': items.length })}>
-        {items.map((item, index) => (
-          <li key={index} {...staggered(index, 100)}>
-            <Linked link={item.link} className="ed-card">
-              <h3>{item.title}</h3>
-              <p>{item.text}</p>
-              {hasLink(item.link) ? <Arrow thin /> : null}
-            </Linked>
-          </li>
-        ))}
-      </ul>
+      <CardList items={items} />
     </EdSection>
+  );
+}
+
+function CardList({ items }: { items: readonly LinkItem[] }) {
+  return (
+    <ul className="ed-cards" style={cssVars({ '--ed-cards': items.length })}>
+      {items.map((item, index) => (
+        <li key={index} {...staggered(index, 100)}>
+          <Linked link={item.link} className="ed-card">
+            <h3>{item.title}</h3>
+            <p>{item.text}</p>
+            {hasLink(item.link) ? <Arrow thin /> : null}
+          </Linked>
+        </li>
+      ))}
+    </ul>
   );
 }
 
@@ -455,23 +497,68 @@ export function EditorialTiles({
   id: string;
   label: string;
   title: string;
-  items: ReadonlyArray<{ icon: IndustryIconKey | null; label: string; link?: LinkValue | null }>;
+  items: readonly TileItem[];
 }) {
   if (items.length === 0) return null;
   return (
     <EdSection id={id}>
       <SectionHead label={label} title={title} gap="md" />
-      <ul className="ed-tiles">
-        {items.map((item, index) => (
-          <li key={index} {...staggered(index, 100)}>
-            <Linked link={item.link} className="ed-tile">
-              <IndustryIcon icon={item.icon} />
-              <span>{item.label}</span>
-              {hasLink(item.link) ? <Arrow thin /> : null}
-            </Linked>
-          </li>
-        ))}
-      </ul>
+      <TileList items={items} />
+    </EdSection>
+  );
+}
+
+function TileList({ items }: { items: readonly TileItem[] }) {
+  return (
+    <ul className="ed-tiles">
+      {items.map((item, index) => (
+        <li key={index} {...staggered(index, 100)}>
+          <Linked link={item.link} className="ed-tile">
+            <IndustryIcon icon={item.icon} />
+            <span>{item.label}</span>
+            {hasLink(item.link) ? <Arrow thin /> : null}
+          </Linked>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+// ── Explore ──────────────────────────────────────────────────────────────────────────
+
+export type ExploreGroup =
+  | { label: string; kind: 'cards'; items: readonly LinkItem[] }
+  | { label: string; kind: 'tiles'; items: readonly TileItem[] };
+
+/** The last block of an industry page: labelled groups of cards and tiles. */
+export function EditorialExplore({
+  label,
+  title,
+  groups,
+}: {
+  label: string;
+  title: string;
+  groups: readonly ExploreGroup[];
+}) {
+  const shown = groups.filter((group) => group.items.length > 0);
+  if (shown.length === 0) return null;
+  return (
+    <EdSection id={EdAnchor.explore} last>
+      <SectionHead label={label} title={title} gap="md" />
+      {shown.map((group, index) => (
+        <div key={index} className="ed-ex__grp">
+          {group.label ? (
+            <p className="ed-ex__k" {...reveal()}>
+              {group.label}
+            </p>
+          ) : null}
+          {group.kind === 'cards' ? (
+            <CardList items={group.items} />
+          ) : (
+            <TileList items={group.items} />
+          )}
+        </div>
+      ))}
     </EdSection>
   );
 }
@@ -600,6 +687,7 @@ export function EditorialCta({
   contact,
   note,
   people,
+  last = false,
 }: {
   label: string;
   title: string;
@@ -607,10 +695,12 @@ export function EditorialCta({
   contact: Contact;
   note: string;
   people: ReadonlyArray<{ photo: ResolvedImage | null; name: string; role: string }>;
+  /** The last block of the page: keeps the bottom space before the footer. */
+  last?: boolean;
 }) {
   if (!title) return null;
   return (
-    <EdSection id={EdAnchor.cta}>
+    <EdSection id={EdAnchor.cta} last={last}>
       <div className="ed-cta">
         <div className="ed-cta__txt">
           <Label>{label}</Label>
