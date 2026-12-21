@@ -7,6 +7,7 @@ import { createRegistry } from '@/core/content/registry';
 
 import { casePages } from './cases';
 import { blog } from './collections/blog';
+import { industries } from './collections/industries';
 import { platforms } from './collections/platforms';
 import { bookingForm } from './forms/booking';
 import { contactForm } from './forms/contact';
@@ -18,6 +19,7 @@ import { approachPage } from './pages/approach';
 import { contactUsPage } from './pages/contact-us';
 import { casesPage } from './pages/cases';
 import { homePage } from './pages/home';
+import { industriesPage } from './pages/industries';
 import { insightsPage } from './pages/insights';
 import { legalPages } from './pages/legal';
 import { reviewsPage } from './pages/reviews';
@@ -37,13 +39,14 @@ export const registry = createRegistry({
     approachPage,
     casesPage,
     platformsPage,
+    industriesPage,
     reviewsPage,
     insightsPage,
     contactUsPage,
     ...legalPages,
     ...casePages,
   ],
-  collections: [platforms, blog],
+  collections: [platforms, industries, blog],
   globals: [siteGlobals, authorsGlobal, blogCategoriesGlobal],
   forms: [contactForm, bookingForm],
   sharedSections: [

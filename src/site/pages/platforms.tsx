@@ -7,8 +7,8 @@ import { getTranslations } from 'next-intl/server';
 import type { CollectionListViewProps } from '@/core/collections/list-route';
 
 import { EditorialRoot } from '../editorial/motion';
-import { EdAnchor, Label } from '../editorial/parts';
-import { EditorialCards, EditorialCta } from '../editorial/sections';
+import { EdAnchor } from '../editorial/parts';
+import { EditorialCards, EditorialCta, EditorialListIntro } from '../editorial/sections';
 import { pagePath } from '../navigation';
 import { editorialFontVariables } from '../theme/fonts';
 
@@ -21,15 +21,7 @@ export async function PlatformsView({
   const listPath = pagePath('platforms');
   return (
     <EditorialRoot className={editorialFontVariables}>
-      <section className="ed-sec" aria-labelledby="ed-list-title">
-        <div className="ed-list">
-          <Label>{intro.label}</Label>
-          <h1 id="ed-list-title" className="ed-h1">
-            {intro.title}
-          </h1>
-          {intro.text ? <p className="ed-lead ed-list__lead">{intro.text}</p> : null}
-        </div>
-      </section>
+      <EditorialListIntro label={intro.label} title={intro.title} text={intro.text} />
       <EditorialCards
         id={EdAnchor.other}
         label=""
@@ -47,6 +39,7 @@ export async function PlatformsView({
         contact={{ href: pagePath('contact-us'), label: t('discuss') }}
         note={studio.ctaNote}
         people={studio.people}
+        last
       />
     </EditorialRoot>
   );

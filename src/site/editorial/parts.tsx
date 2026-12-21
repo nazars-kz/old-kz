@@ -18,6 +18,7 @@ export const EdAnchor = {
   cases: 'work',
   problems: 'problems',
   expertise: 'design',
+  types: 'types',
   specifics: 'specifics',
   services: 'services',
   process: 'process',
@@ -26,6 +27,7 @@ export const EdAnchor = {
   faq: 'faq',
   cta: 'talk',
   other: 'next',
+  explore: 'explore',
 } as const;
 
 /** Delay step between the items of a list as they rise one after another (ms), and its cap. */

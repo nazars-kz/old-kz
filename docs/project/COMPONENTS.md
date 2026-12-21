@@ -76,6 +76,13 @@ Breadcrumbs, Marquee, LeaderCard, FounderCard, FeatureCard, ProcessStep, filter 
   Home tabs. It replaced the old `services` collection (`/services/saas|mobile|web`); `/services/<slug>` is reused by the
   Product redesign template. No redirects from the old `/services/*` URLs: the site is not live in production yet. The
   old live URLs `/saas`, `/mobile`, `/web` get 301 redirects when the domain moves.
+- **Industries are a collection** (`industries`, list page `/industries`, items `/industries/<slug>`): one editorial
+  template (the Healthcare design). An industry tile anywhere (Industries of the platform pages, Other industries of
+  the industry pages) without its own link leads to the published industry page with the same icon
+  (`src/site/editorial/industry-links.ts`). Not in the header menu yet (one industry page so far).
+- **Editorial fields are shared** (`src/content/collections/editorial-fields.ts`): the platform, industry and (next)
+  service collections build the same blocks from the same field factories; the views map them with
+  `src/site/editorial/view-data.ts`.
 - **Cases are a collection** (`/cases/<slug>`); old live URLs `/<slug>` get 301 redirects when the domain moves.
 - **Placeholder pages** (`src/content/pages/placeholders.ts`) are real registered pages (menu, SEO, admin) until their content
   is delivered; replace an entry with a full page definition when its page is built.
@@ -119,17 +126,19 @@ Breadcrumbs, Marquee, LeaderCard, FounderCard, FeatureCard, ProcessStep, filter 
 Built for the platform template (SaaS); the industry and service templates reuse them. Fonts: Nib Pro + Inter
 (`editorialFontVariables` in `src/site/theme/fonts.ts`). All classes are prefixed `ed-`.
 
-| Component                                                                                 | File                   | Notes                                                                                                                            |
-| ----------------------------------------------------------------------------------------- | ---------------------- | -------------------------------------------------------------------------------------------------------------------------------- |
-| `EditorialRoot` (client)                                                                  | `motion.tsx`           | `div.ed` wrapper; scroll reveals for `[data-rv]` (`reveal()`, `staggered()`) and `.ed-clip` pictures                             |
-| `EdLink`, `EdButton`, `EdTextLink`, `Label`, `Arrow`, `Emphasis`                          | `parts.tsx`            | links localize internal paths, `drawer` opens the contact panel; `*word*` in a title becomes italic                              |
-| `SectionHead`, `EdSection`, `EdAnchor`                                                    | `parts.tsx`            | section label + title + aside; fixed anchor ids (`work`, `process`, `faq`, `talk`…)                                              |
-| `SplitTitle` (client)                                                                     | `split-title.tsx`      | splits a heading into measured lines that rise in turn                                                                           |
-| `HeroLines` (client)                                                                      | `hero-lines.tsx`       | canvas lines behind the hero: `growth`, `pulse`, `tangle` (chosen per page); pauses off-screen, still frame with "reduce motion" |
-| `ProcessSwitcher` (client)                                                                | `process-switcher.tsx` | stage radio group (arrow keys), steps of the current stage                                                                       |
-| `ReviewSlider` (client)                                                                   | `review-slider.tsx`    | quotes word by word, thread with ticks, 8 s autoplay, swipe, arrow keys                                                          |
-| `IndustryIcon`                                                                            | `industry-icons.tsx`   | the 12 industry icons of the design (`INDUSTRY_ICONS` in `src/content/editorial.ts`)                                             |
-| Sections: hero, cases, columns, rows, specifics, cards, process, tiles, reviews, FAQ, CTA | `sections.tsx`         | each takes plain content props; empty rows/values are hidden                                                                     |
+| Component                                                                                 | File                        | Notes                                                                                                                            |
+| ----------------------------------------------------------------------------------------- | --------------------------- | -------------------------------------------------------------------------------------------------------------------------------- |
+| `EditorialRoot` (client)                                                                  | `motion.tsx`                | `div.ed` wrapper; scroll reveals for `[data-rv]` (`reveal()`, `staggered()`) and `.ed-clip` pictures                             |
+| `EdLink`, `EdButton`, `EdTextLink`, `Label`, `Arrow`, `Emphasis`                          | `parts.tsx`                 | links localize internal paths, `drawer` opens the contact panel; `*word*` in a title becomes italic                              |
+| `SectionHead`, `EdSection`, `EdAnchor`                                                    | `parts.tsx`                 | section label + title + aside; fixed anchor ids (`work`, `process`, `faq`, `talk`…)                                              |
+| `SplitTitle` (client)                                                                     | `split-title.tsx`           | splits a heading into measured lines that rise in turn                                                                           |
+| `HeroLines` (client)                                                                      | `hero-lines.tsx`            | canvas lines behind the hero: `growth`, `pulse`, `tangle` (chosen per page); pauses off-screen, still frame with "reduce motion" |
+| `ProcessSwitcher` (client)                                                                | `process-switcher.tsx`      | stage radio group (arrow keys), steps of the current stage                                                                       |
+| `ReviewSlider` (client)                                                                   | `review-slider.tsx`         | quotes word by word, thread with ticks, 8 s autoplay, swipe, arrow keys                                                          |
+| `IndustryIcon`                                                                            | `industry-icons.tsx`        | the 12 industry icons of the design (`INDUSTRY_ICONS` in `src/content/editorial.ts`)                                             |
+| Sections: hero, cases, columns, rows, specifics, cards, process, tiles, reviews, FAQ, CTA | `sections.tsx`              | each takes plain content props; empty rows/values are hidden                                                                     |
+| `EditorialExplore`, `EditorialListIntro`                                                  | `sections.tsx`              | Explore: labelled groups of cards and tiles (industry pages); top of the list pages `/platforms`, `/industries`                  |
+| Specifics tags                                                                            | `sections.tsx` (`.ed-tags`) | outlined labels under a specifics point; stored one per line                                                                     |
 
 Shared content: `studio` shared section (partners, Clutch rating, CTA facts and note, people), UI strings in the `editorial`
 namespace of `src/site/messages/en.json`.

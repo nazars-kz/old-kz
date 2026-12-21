@@ -719,6 +719,30 @@ a.ed-case__media:hover img {
   color: var(--ed-muted);
 }
 
+/* Tags under a specifics point (user roles, features). */
+.ed-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 6px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.ed-tags li {
+  padding: 8px 12px;
+  border-radius: 6px;
+  box-shadow: inset 0 0 0 1px var(--ed-hair);
+  font-size: 14px;
+  line-height: 1.2;
+  color: var(--ed-ink);
+  transition:
+    box-shadow 0.25s var(--ed-io),
+    color 0.25s var(--ed-io);
+}
+.ed-tags li:hover {
+  box-shadow: inset 0 0 0 1px var(--ed-orange);
+}
+
 /* ── Link cards ───────────────────────────────────────────────────────────────────── */
 .ed-cards {
   display: grid;
@@ -1622,4 +1646,14 @@ a.ed-tile:hover .ed-arr {
   .ed-motion .ed-clip img {
     transform: none;
   }
+}
+
+/* ── Explore (labelled groups of cards and tiles) ─────────────────────────────────── */
+.ed-ex__grp + .ed-ex__grp {
+  margin-top: clamp(48px, 5vw, 88px);
+}
+.ed-ex__k {
+  margin-bottom: 18px;
+  font: 500 13px / 1 var(--ed-sans);
+  color: var(--ed-muted);
 }
