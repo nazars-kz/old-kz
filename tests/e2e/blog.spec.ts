@@ -7,9 +7,11 @@ test.describe('Insights (blog)', () => {
     await page.goto('/insights');
     await expect(page.getByRole('heading', { level: 1 })).toHaveText('Insights');
 
+    // Categories added by the admin specs (“E2E Category …”) are left out.
     const tabs = page
       .getByRole('tablist', { name: 'Filter articles by category' })
-      .getByRole('tab');
+      .getByRole('tab')
+      .filter({ hasNotText: /^E2E / });
     await expect(tabs).toHaveText([
       'All categories',
       'SaaS',

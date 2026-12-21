@@ -31,7 +31,7 @@ async function openEditor(page: Page, url: string): Promise<void> {
 
 const saveButton = (page: Page) => page.getByRole('button', { name: 'Save', exact: true });
 const titleInput = (page: Page) =>
-  page.getByRole('textbox', { name: 'Page title (H1)', exact: true }).first();
+  page.getByRole('textbox', { name: 'Page name', exact: true }).first();
 
 async function chooseStatus(page: Page, label: 'Published' | 'Draft (only staff can preview)') {
   await page.getByRole('combobox', { name: 'Status' }).click();
@@ -64,7 +64,7 @@ test.describe.serial('collections', () => {
     await expect(page.getByText('Saved as a draft (not visible on the site).')).toBeVisible();
 
     expect((await visit(page, `/platforms/${slug}`)).status).toBe(404);
-    expect((await visit(page, '/platforms')).html).not.toContain(title);
+    expect((await visit(page, '/platforms')).html).not.toContain(`/platforms/${slug}"`);
     expect(await sitemap(page)).not.toContain(slug);
 
     // Staff preview (Draft Mode) shows the draft with a notice; leaving it restores the 404.
@@ -85,7 +85,7 @@ test.describe.serial('collections', () => {
     await expect(page.getByText('Saved. The live site updates in a few seconds.')).toBeVisible();
 
     await expect.poll(async () => (await visit(page, `/platforms/${slug}`)).status).toBe(200);
-    expect((await visit(page, '/platforms')).html).toContain(title);
+    expect((await visit(page, '/platforms')).html).toContain(`/platforms/${slug}"`);
     const map = await sitemap(page);
     expect(map).toContain(`/platforms/${slug}</loc>`);
   });
