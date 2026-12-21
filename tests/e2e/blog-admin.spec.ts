@@ -86,7 +86,7 @@ test.describe('Insights in the admin', () => {
       .last();
     const destination = card.locator('select[id$="-href"]');
     await expect(destination.locator('option', { hasText: 'Websites' })).toHaveCount(1);
-    await destination.selectOption('/services/web');
+    await destination.selectOption('/platforms/web');
     await expect(card.locator('input[id$="-title"]')).toHaveValue('Websites');
 
     // The link panel lists the pages too.

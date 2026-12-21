@@ -38,7 +38,7 @@ export async function SiteFooter({
   const [year, site, services] = await Promise.all([
     currentYear(),
     getGlobalContent('site', locale),
-    getCollectionList('services', locale),
+    getCollectionList('platforms', locale),
   ]);
   const { company, social, header } = site;
   const href = ({ pageId, anchor }: NavTarget) =>

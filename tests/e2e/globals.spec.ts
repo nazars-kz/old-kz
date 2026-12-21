@@ -14,7 +14,7 @@ async function html(page: Page, path: string): Promise<string> {
 }
 
 /** Header and footer of every page. */
-const PAGES = ['/', '/about-us', '/cases', '/services', '/contact-us'];
+const PAGES = ['/', '/about-us', '/cases', '/platforms', '/contact-us'];
 
 test('editing the email in Site-wide updates the footer of every page', async ({ page }) => {
   const email = `hello${Date.now()}@kz.design`;

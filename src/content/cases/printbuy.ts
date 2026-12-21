@@ -550,8 +550,8 @@ export const printbuyCase = definePage({
         title: 'About the PrintBuy project',
         text: 'PrintBuy is a SaaS management platform for vehicle wrap studios, the businesses that design, print and apply vinyl graphics to cars. It brings orders, schedules, clients, estimates, invoices and payments into one web app with a mobile version for teams in the studio and on-site.\nK&Z Design did the UX/UI design in two months: discovery of daily studio operations, personas and competitor analysis, information architecture, a visual design system with its icon set, files ready for development and support during development and testing.\nStudios plan installations in a calendar or a list, send invoices with before and after photos of the work, follow every client’s balance and see the state of their billing at a glance.',
         links: [
-          { label: 'SaaS and web app design services', href: '/services/saas', external: false },
-          { label: 'Website design services', href: '/services/web', external: false },
+          { label: 'SaaS and web app design services', href: '/platforms/saas', external: false },
+          { label: 'Website design services', href: '/platforms/web', external: false },
           { label: 'All case studies', href: '/cases', external: false },
         ],
       },

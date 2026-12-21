@@ -7,9 +7,11 @@ test.describe('Insights (blog)', () => {
     await page.goto('/insights');
     await expect(page.getByRole('heading', { level: 1 })).toHaveText('Insights');
 
+    // Categories added by the admin specs (“E2E Category …”) are left out.
     const tabs = page
       .getByRole('tablist', { name: 'Filter articles by category' })
-      .getByRole('tab');
+      .getByRole('tab')
+      .filter({ hasNotText: /^E2E / });
     await expect(tabs).toHaveText([
       'All categories',
       'SaaS',
@@ -85,7 +87,7 @@ test.describe('Insights (blog)', () => {
     await expect(page.locator('.ar-quote .ar-quote__name')).toHaveText('Vlad Kyrieiev');
     const cards = page.locator('a.ar-ref');
     await expect(cards).toHaveCount(2);
-    await expect(cards.first()).toHaveAttribute('href', '/services/saas');
+    await expect(cards.first()).toHaveAttribute('href', '/platforms/saas');
     await expect(cards.first().locator('.ar-ref__kind')).toHaveText('Service');
 
     // About the author: filled from the author chosen in the article (photo and text), not part of the text.

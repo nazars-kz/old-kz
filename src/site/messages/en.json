@@ -213,5 +213,21 @@
     "breadcrumb": "Breadcrumb",
     "home": "Home",
     "updated": "Last updated:"
+  },
+  "editorial": {
+    "breadcrumb": "Breadcrumb",
+    "discuss": "Discuss your project",
+    "allProjects": "Explore all projects",
+    "viewCase": "View case study",
+    "did": "What we did",
+    "problem": "Problem solved",
+    "result": "Result",
+    "askQuestion": "Ask your question",
+    "previousReview": "Previous review",
+    "nextReview": "Next review",
+    "reviewOf": "Review {current} of {total}",
+    "reviews": "Reviews",
+    "seeCase": "See the {name} case",
+    "stages": "Product stage"
   }
 }

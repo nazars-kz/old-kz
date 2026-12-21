@@ -7,7 +7,7 @@ import { createRegistry } from '@/core/content/registry';
 
 import { casePages } from './cases';
 import { blog } from './collections/blog';
-import { services } from './collections/services';
+import { platforms } from './collections/platforms';
 import { bookingForm } from './forms/booking';
 import { contactForm } from './forms/contact';
 import { authorsGlobal } from './globals/authors';
@@ -21,11 +21,12 @@ import { homePage } from './pages/home';
 import { insightsPage } from './pages/insights';
 import { legalPages } from './pages/legal';
 import { reviewsPage } from './pages/reviews';
-import { servicesPage } from './pages/services';
+import { platformsPage } from './pages/platforms';
 import { contactShared } from './shared/contact';
 import { industriesShared } from './shared/industries';
 import { partnersShared } from './shared/partners';
 import { relatedCasesShared } from './shared/related-cases';
+import { studioShared } from './shared/studio';
 import { testimonialsShared } from './shared/testimonials';
 import { uniquenessShared } from './shared/uniqueness';
 
@@ -35,14 +36,14 @@ export const registry = createRegistry({
     aboutPage,
     approachPage,
     casesPage,
-    servicesPage,
+    platformsPage,
     reviewsPage,
     insightsPage,
     contactUsPage,
     ...legalPages,
     ...casePages,
   ],
-  collections: [services, blog],
+  collections: [platforms, blog],
   globals: [siteGlobals, authorsGlobal, blogCategoriesGlobal],
   forms: [contactForm, bookingForm],
   sharedSections: [
@@ -52,5 +53,6 @@ export const registry = createRegistry({
     industriesShared,
     relatedCasesShared,
     contactShared,
+    studioShared,
   ],
 });

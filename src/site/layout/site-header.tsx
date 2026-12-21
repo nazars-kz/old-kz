@@ -35,7 +35,7 @@ export async function SiteHeader({
   const common = await getTranslations('common');
   const [{ header }, services] = await Promise.all([
     getGlobalContent('site', locale),
-    getCollectionList('services', locale),
+    getCollectionList('platforms', locale),
   ]);
   const href = ({ pageId, anchor }: NavTarget) =>
     localizedPath(pagePath(pageId ?? 'home'), locale, defaultLocale) + (anchor ? `#${anchor}` : '');

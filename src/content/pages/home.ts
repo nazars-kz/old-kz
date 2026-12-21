@@ -146,7 +146,7 @@ export const homePage = definePage({
       id: 'services',
       label: 'Our Services',
       description:
-        'The tabs, texts and lists come from the services: Pages → Blog & lists → Services.',
+        'The tabs, texts and lists come from the platforms: Pages → Blog & lists → Platforms.',
       fields: {
         eyebrow: f.text({ label: 'Label above the tabs', max: 40 }),
       },

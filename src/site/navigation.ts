@@ -19,7 +19,7 @@ export interface NavTarget {
 export interface NavItem extends NavTarget {
   readonly key:
     'home' | 'services' | 'cases' | 'approach' | 'aboutUs' | 'reviews' | 'insights' | 'contactUs';
-  /** The Services mega menu lists the items of the services collection. */
+  /** The Services mega menu lists the items of the platforms collection (/platforms/<slug>). */
   readonly submenu?: 'services';
 }
 

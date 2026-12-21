@@ -7,7 +7,7 @@ test.describe('preview mode (no DATABASE_URL)', () => {
     page,
     request,
   }) => {
-    for (const path of ['/', '/about-us', '/cases', '/cases/tach', '/services/saas']) {
+    for (const path of ['/', '/about-us', '/cases', '/cases/tach', '/platforms/saas']) {
       const response = await page.goto(path);
       expect(response?.status(), path).toBe(200);
       expect(response?.headers()['x-robots-tag'], path).toContain('noindex');
